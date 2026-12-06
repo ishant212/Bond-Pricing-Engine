@@ -47,7 +47,7 @@ Built for headless Docker evaluation: `bond_engine.cli` outputs structured JSON 
 - **10× Bottleneck & Remediation:** At 100k bonds, `compile_portfolio` dominates runtime (`~28.8s` vs. `0.05s` pricing). Remediation: cache compiled CSR arrays across market ticks, shard compilation across worker processes, or compile schedule generation in Cython/Rust.
 
 ### 8. AI Assistance Audit Log (Mandatory)
-- **Tools Utilized:** Antigravity (Gemini 4 Hydrogen High) for architecture, data integration, and test design.
+- **Tools Utilized:** Antigravity for architecture, data integration, and test design.
 - **Diagnosed Bugs:**
   1. *Logistic Inverse Sign Flip:* Initial `DemandCurve.clearing_price` subtracted $\frac{1}{k}\ln(Q_{\max}/Q - 1)$ instead of adding, inverting demand slope (`115.23 > 99.98`); caught by monotonicity tests and fixed algebraically.
   2. *`ACT/ACT ICMA` & Option Schedule Bugs:* Multi-year ICMA discounting used single-period reference dates (`99.92` vs. `100.0`), fixed via period-by-period accumulation; PCHIP bootstrapping shifted earlier slopes, fixed via fixed-point refinement; off-cycle callable slicing regenerated dates backward, fixed via schedule slicing.
